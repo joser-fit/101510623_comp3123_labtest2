@@ -4,9 +4,10 @@ import './App.css'
 
 function App() {
   const [cityInput, setCityInput] = useState('')
+  const [city, setCity] = useState('')
   const [weather, setWeather] = useState(null)
-const [loading, setLoading] = useState(false)
-const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
 
 useEffect(() => {
   if (!city) return
@@ -53,9 +54,8 @@ useEffect(() => {
 
   return () => subscription.unsubscribe()
 }, [city])
-  const [city, setCity] = useState('')
 
-  function handleSearch(event) {
+ function handleSearch(event) {
     event.preventDefault()
 
     const trimmedCity = cityInput.trim()
@@ -81,7 +81,16 @@ useEffect(() => {
         <button type="submit">Search</button>
       </form>
 
-      {city && <p>Selected city: {city}</p>}
+      {loading && <p role="status">Loading weather…</p>}
+{error && <p role="alert">{error}</p>}
+
+{weather && (
+  <section>
+    <h2>{weather.name}, {weather.sys.country}</h2>
+    <p>{Math.round(weather.main.temp)} °C</p>
+    <p>{weather.weather[0].description}</p>
+  </section>
+)}
     </main>
   )
 }
