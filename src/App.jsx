@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { fromFetch } from 'rxjs/fetch'
 import './App.css'
+import WeatherCard from './WeatherCard.jsx'
 
 function App() {
   const [cityInput, setCityInput] = useState('')
@@ -84,13 +85,8 @@ useEffect(() => {
       {loading && <p role="status">Loading weather…</p>}
 {error && <p role="alert">{error}</p>}
 
-{weather && (
-  <section>
-    <h2>{weather.name}, {weather.sys.country}</h2>
-    <p>{Math.round(weather.main.temp)} °C</p>
-    <p>{weather.weather[0].description}</p>
-  </section>
-)}
+{weather && <WeatherCard weather={weather} />}
+
     </main>
   )
 }
