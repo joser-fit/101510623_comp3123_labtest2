@@ -4,8 +4,8 @@ import './App.css'
 import WeatherCard from './WeatherCard.jsx'
 
 function App() {
-  const [cityInput, setCityInput] = useState('')
-  const [city, setCity] = useState('')
+  const [cityInput, setCityInput] = useState('Toronto')
+  const [city, setCity] = useState('Toronto')
   const [weather, setWeather] = useState(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
