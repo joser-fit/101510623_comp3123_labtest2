@@ -29,4 +29,4 @@ I used the OpenWeatherMap Current Weather API and RxJS to handle the weather req
 
 ### Postman result
 
-![PostMan Screenshot](screenshots/ 4-postman-Toronto.png)
+![PostMan Screenshot](screenshots/4-postman-Toronto.png)
